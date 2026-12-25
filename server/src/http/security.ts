@@ -24,6 +24,9 @@ export function makeRequireAdmin(adminToken: string) {
       reply.setCookie('admin', adminToken, { path: '/', httpOnly: true, sameSite: 'strict' })
       return
     }
-    if (!safeEqual(cookie, adminToken)) reply.code(401).send({ error: 'admin required' })
+    // The `return` is what stops the request here: with a bare send() this hook
+    // resolves while the 401 is still on its way out, and as soon as any onSend
+    // hook is async the route handler runs anyway.
+    if (!safeEqual(cookie, adminToken)) return reply.code(401).send({ error: 'admin required' })
   }
 }

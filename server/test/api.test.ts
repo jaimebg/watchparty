@@ -42,6 +42,23 @@ describe('api', () => {
     expect(res.json()).toHaveLength(1)
   })
 
+  it('a rejected admin request never reaches the handler, not even with an async onSend hook', async () => {
+    const guarded = new RoomManager({ createSession: () => fakeSession })
+    const guardedApp = await buildApp({
+      config: { mediaFolders: [], klipyApiKey: null, port: 8400, hostName: 'Host', cacheLimitGB: 10 },
+      library: async () => [], rooms: guarded, adminToken: ADMIN, tunnel: { url: null },
+    })
+    // The slow hook keeps the 401 in flight long enough for the handler to
+    // sneak in if the admin check does not stop the request itself.
+    guardedApp.addHook('onSend', async () => { await new Promise(r => setTimeout(r, 5)) })
+
+    const res = await guardedApp.inject({ method: 'POST', url: '/api/rooms', payload: {} })
+    expect(res.statusCode).toBe(401)
+    expect(res.json()).toEqual({ error: 'admin required' })
+    expect(guarded.all()).toEqual([])
+    await guardedApp.close()
+  })
+
   it('adds a media folder (persisted + rescanned library) when the path is a real directory', async () => {
     const cfg = { mediaFolders: [mediaDir], klipyApiKey: null, port: 8400, hostName: 'Host', cacheLimitGB: 10 }
     const folderApp = await buildApp({
