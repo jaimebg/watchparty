@@ -31,9 +31,9 @@ describe('evaluate', () => {
   })
 
   it('Node below the minimum is fatal', () => {
-    const fs = of({ nodeMajor: 18 })
+    const fs = of({ nodeMajor: 20 })
     expect(worstLevel(fs)).toBe('fatal')
-    expect(titles(fs)).toContain('Node 18 is too old')
+    expect(titles(fs)).toContain('Node 20 is too old')
   })
 
   it('missing ffmpeg or ffprobe is fatal, and it says which one', () => {

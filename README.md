@@ -13,7 +13,7 @@ A self-hosted, cross-platform server for watching movies and shows together in s
 
 ## Requirements
 
-- **Node.js** ≥ 20
+- **Node.js** ≥ 22 (22.12 or later to run the tests)
 - **npm** or equivalent
 - Windows or macOS (prebuilt ffmpeg and cloudflared binaries are included)
 
@@ -82,7 +82,7 @@ npm start
 `npm start` begins with an **environment check** that runs on both macOS and Windows:
 it fixes on its own whatever can be fixed automatically (bringing up the relay tunnel if
 configured) and warns about the rest with the concrete action next to it. It aborts only
-when starting would make no sense: Node below 20, no ffmpeg, or the port already taken by
+when starting would make no sense: Node below 22, no ffmpeg, or the port already taken by
 another instance. Warnings (empty library, folder that no longer exists, tunnel down) do
 not block anything, because the panel and the local network keep working.
 
@@ -435,7 +435,7 @@ Builds the React client for production into `web/dist/`.
 ## Troubleshooting
 
 ### The server won't start
-- Verify Node.js ≥ 20 is installed: `node --version`
+- Verify Node.js ≥ 22 is installed: `node --version`
 - Check that `config.json` exists and has at least one valid `mediaFolder`
 - Check nothing else is listening on the configured port (default 8400)
 

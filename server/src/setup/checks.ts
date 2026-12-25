@@ -48,7 +48,9 @@ export interface Facts {
   tunnelUrl: string | null
 }
 
-export const MIN_NODE = 20
+// Set by the dependencies, not by our own code: @fastify/static and @fastify/cookie
+// pull in packages that only support Node 22 and up.
+export const MIN_NODE = 22
 
 const RELAY_PLATFORMS = new Set(['darwin', 'win32'])
 
